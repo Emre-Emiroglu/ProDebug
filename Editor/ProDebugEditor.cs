@@ -73,7 +73,7 @@ namespace ProDebug.Editor
         }
         private void OnGUI()
         {
-            EditorGUILayout.BeginScrollView(_scroll);
+            _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
             DrawInputText();
 
@@ -151,7 +151,8 @@ namespace ProDebug.Editor
                 case FormatSelectionType.CustomFormat:
                     _customFormat = EditorGUILayout.TextField(CustomFormatLabel, _customFormat);
                     
-                    _logText = ProDebugUtilities.FromCustomFormat(_logText, _customFormat);
+                    if (!string.IsNullOrEmpty(_customFormat))
+                        _logText = ProDebugUtilities.FromCustomFormat(_logText, _customFormat);
                     break;
                 default:
                     _logText = ProDebugUtilities.FromCustomFormat(_logText, string.Empty);

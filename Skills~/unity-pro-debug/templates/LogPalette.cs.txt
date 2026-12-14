@@ -1,0 +1,39 @@
+using ProDebug.Runtime;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Every color the project logs with, in one place. Colorize instances are immutable and cached.
+    /// </summary>
+    public static class __PALETTE__
+    {
+        #region Systems
+        /// <summary>
+        /// Prefix color of the __CHANNEL__ log channel.
+        /// </summary>
+        public static readonly Colorize __CHANNEL__ = new("__HEX__");
+        #endregion
+
+        #region Values
+        /// <summary>
+        /// Highlighted values (amounts, ids, names).
+        /// </summary>
+        public static readonly Colorize Value = ProDebugUtilities.Yellow;
+
+        /// <summary>
+        /// Gains, successes.
+        /// </summary>
+        public static readonly Colorize Positive = ProDebugUtilities.Green;
+
+        /// <summary>
+        /// Losses, failures.
+        /// </summary>
+        public static readonly Colorize Negative = new("#FF4136");
+
+        /// <summary>
+        /// Secondary information.
+        /// </summary>
+        public static readonly Colorize Muted = ProDebugUtilities.Gray;
+        #endregion
+    }
+}

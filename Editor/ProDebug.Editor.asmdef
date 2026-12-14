@@ -2,8 +2,7 @@
     "name": "ProDebug.Editor",
     "rootNamespace": "ProDebug.Editor",
     "references": [
-        "GUID:0bd6c72e94562b34bbc1f0a613e28296",
-        "HMProDebug.Runtime"
+        "GUID:0bd6c72e94562b34bbc1f0a613e28296"
     ],
     "includePlatforms": [
         "Editor"
