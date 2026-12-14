@@ -1,0 +1,52 @@
+using System.Diagnostics;
+using ProDebug.Runtime;
+using Debug = UnityEngine.Debug;
+using Object = UnityEngine.Object;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// __CHANNEL__ log channel. Info and Warning calls (including the string building in their arguments)
+    /// are compiled out unless UNITY_EDITOR, DEVELOPMENT_BUILD or __DEFINE__ is defined. Errors are always kept.
+    /// </summary>
+    public static class __CHANNEL__Log
+    {
+        #region ReadonlyFields
+        private static readonly string Prefix = "[__CHANNEL__] " % __PALETTE__.__CHANNEL__ % ProDebugUtilities.Bold;
+        #endregion
+
+        #region Executes
+        /// <summary>
+        /// Logs an info message with the channel prefix.
+        /// </summary>
+        /// <param name="message">The message (may already contain ProDebug colors/formats).</param>
+        /// <param name="context">Optional object pinged when the log is clicked in the Console.</param>
+        [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD"), Conditional("__DEFINE__")]
+        public static void Info(string message, Object context = null) => Debug.Log(Prefix + message, context);
+
+        /// <summary>
+        /// Logs a warning with the channel prefix.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="context">Optional context object.</param>
+        [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD"), Conditional("__DEFINE__")]
+        public static void Warning(string message, Object context = null) =>
+            Debug.LogWarning(Prefix + message, context);
+
+        /// <summary>
+        /// Logs an error with the channel prefix. Never stripped.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="context">Optional context object.</param>
+        public static void Error(string message, Object context = null) =>
+            Debug.LogError(Prefix + (message % ProDebugUtilities.Bold), context);
+
+        /// <summary>
+        /// Highlights a value inside a message.
+        /// </summary>
+        /// <param name="value">The value to highlight.</param>
+        /// <returns>The value as a colored string.</returns>
+        public static string Value(object value) => (value?.ToString() ?? "null") % __PALETTE__.Value;
+        #endregion
+    }
+}

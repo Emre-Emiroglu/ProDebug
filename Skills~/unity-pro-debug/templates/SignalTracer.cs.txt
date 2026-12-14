@@ -1,0 +1,46 @@
+using System;
+using ProDebug.Runtime;
+using UnityEngine;
+using VContainer.Unity;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Logs SignalBus signals in color. Register with RegisterEntryPoint in the scope that declares the signals,
+    /// only for the Editor / development builds.
+    /// </summary>
+    public sealed class __NAME__ : IInitializable, IDisposable
+    {
+        #region ReadonlyFields
+        private static readonly Colorize SignalColor = new("__HEX__");
+        private readonly SignalBus.Runtime.SignalBus _signalBus;
+        #endregion
+
+        #region Constructor
+        public __NAME__(SignalBus.Runtime.SignalBus signalBus) => _signalBus = signalBus;
+        #endregion
+
+        #region Core
+        public void Initialize() => SetSubscriptions(true);
+        public void Dispose() => SetSubscriptions(false);
+        private void SetSubscriptions(bool isSubscribed)
+        {
+            // Add one Subscribe/Unsubscribe pair per traced signal, always with the same method.
+            if (isSubscribed)
+                _signalBus.Subscribe<__SIGNAL__>(On__SIGNAL__);
+            else
+                _signalBus.Unsubscribe<__SIGNAL__>(On__SIGNAL__);
+        }
+        #endregion
+
+        #region SignalReceivers
+        private void On__SIGNAL__(__SIGNAL__ signal) => Trace(nameof(__SIGNAL__), signal.ToString());
+        #endregion
+
+        #region Executes
+        private static void Trace(string signalName, string details) =>
+            Debug.Log(("[Signal] " + signalName) % SignalColor % ProDebugUtilities.Bold + " " +
+                      (details % ProDebugUtilities.Gray));
+        #endregion
+    }
+}

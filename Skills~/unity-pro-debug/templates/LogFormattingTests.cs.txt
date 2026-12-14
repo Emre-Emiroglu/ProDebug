@@ -1,0 +1,28 @@
+using NUnit.Framework;
+using ProDebug.Runtime;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace __NAMESPACE__
+{
+    public sealed class __CHANNEL__LogTests
+    {
+        [Test]
+        public void Palette_Color_Wraps_Text() =>
+            Assert.AreEqual("<color=__HEX__>x</color>", "x" % __PALETTE__.__CHANNEL__);
+
+        [Test]
+        public void Value_Is_Highlighted() =>
+            Assert.AreEqual("42" % __PALETTE__.Value, __CHANNEL__Log.Value(42));
+
+        [Test]
+        public void Info_Logs_With_Prefix()
+        {
+            string expected = "[__CHANNEL__] " % __PALETTE__.__CHANNEL__ % ProDebugUtilities.Bold + "hello";
+
+            LogAssert.Expect(LogType.Log, expected);
+
+            __CHANNEL__Log.Info("hello");
+        }
+    }
+}
